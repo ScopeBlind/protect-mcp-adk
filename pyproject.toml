@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "protect-mcp-adk"
+version = "0.1.0"
+description = "Ed25519 receipt signing plugin for Google ADK agents. Every tool call produces a cryptographic receipt following the IETF Internet-Draft format."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Tom Farley", email = "tjf@veritasacta.com" },
+]
+keywords = ["adk", "google", "agent", "receipts", "ed25519", "cedar", "governance", "audit"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "google-adk>=1.0.0",
+    "pynacl>=1.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[project.urls]
+Homepage = "https://scopeblind.com"
+Repository = "https://github.com/scopeblind/protect-mcp-adk"
+Documentation = "https://acta.today/wiki/spec"
+"IETF Draft" = "https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/"
+"Veritas Acta" = "https://veritasacta.com"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/protect_mcp_adk"]
