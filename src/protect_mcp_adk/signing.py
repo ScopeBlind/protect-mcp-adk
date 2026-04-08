@@ -162,8 +162,6 @@ class ReceiptSigner:
             result_str = json.dumps(result, sort_keys=True, separators=(",", ":"))
             result_hash = "sha256:" + hashlib.sha256(result_str.encode("utf-8")).hexdigest()
 
-        self._chain._sequence += 1
-
         payload: dict[str, Any] = {
             "type": "protectmcp:decision",
             "spec": "draft-farley-acta-signed-receipts-01",
@@ -173,7 +171,7 @@ class ReceiptSigner:
             "issued_at": datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
             "issuer_id": self._issuer,
             "session_id": self._session_id,
-            "sequence": self._chain._sequence,
+            "sequence": self._chain._sequence + 1,
             "previousReceiptHash": self._chain.last_hash,
         }
 
